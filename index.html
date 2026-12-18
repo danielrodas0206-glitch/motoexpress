@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoExpress — Pedidos</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #111; color: #f5f5f5; margin: 0; padding: 20px; }
+    .card { max-width: 460px; margin: 0 auto; background: #1c1c1e; border-radius: 14px; padding: 20px; }
+    h1 { margin: 0 0 14px; font-size: 1.4rem; }
+    label { display: block; margin-top: 12px; font-size: 0.9rem; color: #ccc; }
+    input, textarea, button { width: 100%; box-sizing: border-box; margin-top: 6px; border-radius: 10px; border: 1px solid #333; padding: 12px; font-size: 1rem; }
+    input, textarea { background: #111; color: #fff; }
+    button { margin-top: 16px; background: #25d366; color: #0b1f12; font-weight: 700; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>MotoExpress</h1>
+    <form id="pedidoForm">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" required placeholder="Tu nombre" />
+      <label for="retiro">Punto de retiro</label>
+      <input id="retiro" required placeholder="Dirección o referencia" />
+      <label for="entrega">Punto de entrega</label>
+      <input id="entrega" required placeholder="Dirección de destino" />
+      <label for="detalle">Detalle del pedido</label>
+      <textarea id="detalle" rows="3" required placeholder="Qué se envía o notas"></textarea>
+      <button type="submit">Enviar pedido por WhatsApp</button>
+    </form>
+  </div>
+  <script>
+    document.getElementById("pedidoForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nombre = document.getElementById("nombre").value.trim();
+      const retiro = document.getElementById("retiro").value.trim();
+      const entrega = document.getElementById("entrega").value.trim();
+      const detalle = document.getElementById("detalle").value.trim();
+      const texto = `Pedido MotoExpress%0ANombre: ${encodeURIComponent(nombre)}%0ARetiro: ${encodeURIComponent(retiro)}%0AEntrega: ${encodeURIComponent(entrega)}%0ADetalle: ${encodeURIComponent(detalle)}`;
+      window.location.href = `https://wa.me/595984083955?text=${texto}`;
+    });
+  </script>
+</body>
+</html>
