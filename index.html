@@ -3,253 +3,136 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MotoExpress — App</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#e11d48" />
+  <title>MotoExpress — San Antonio / Central</title>
   <style>
-    :root { --brand:#e11d48; --bg:#f4f4f6; --card:#fff; --txt:#141418; --muted:#666; --ok:#25d366; }
-    body { font-family: system-ui, sans-serif; background:var(--bg); color:var(--txt); margin:0; padding-bottom:78px; }
-    .app { max-width:480px; margin:0 auto; min-height:100vh; background:var(--bg); }
-    .hidden { display:none !important; }
-    .hdr { background:var(--brand); color:#fff; padding:14px 16px 18px; border-bottom-left-radius:18px; border-bottom-right-radius:18px; }
-    .hdr-top { display:flex; justify-content:space-between; align-items:center; font-weight:700; }
-    .search { width:100%; box-sizing:border-box; margin-top:12px; padding:11px 14px; border-radius:12px; border:none; font-size:.95rem; }
-    .section { padding:14px 16px 0; }
-    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    .grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px; }
-    .tile { background:var(--card); border-radius:14px; padding:12px 8px; text-align:center; font-size:.82rem; font-weight:700; border:1px solid #ececef; cursor:pointer; }
-    .tile.big { padding:16px 10px; font-size:.92rem; }
-    .card { background:var(--card); border-radius:16px; padding:14px; margin-top:12px; border:1px solid #ececef; }
-    .promo { background:linear-gradient(120deg,#5b21b6,#c026d3); color:#fff; border-radius:16px; padding:16px; margin-top:12px; }
-    label { display:block; margin-top:10px; font-size:.84rem; font-weight:600; color:#333; }
-    input, select, textarea { width:100%; box-sizing:border-box; margin-top:5px; padding:10px 12px; border-radius:12px; border:1px solid #dcdce2; font-size:.94rem; background:#fff; }
-    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
-    .chip { border:1px solid #dcdce2; background:#fff; padding:7px 12px; border-radius:999px; font-size:.84rem; cursor:pointer; }
-    .chip.active { border-color:var(--brand); background:#ffe4e9; color:var(--brand); font-weight:700; }
-    .btn { width:100%; border:none; border-radius:14px; padding:13px; font-weight:700; font-size:.96rem; cursor:pointer; margin-top:10px; }
-    .btn-brand { background:var(--brand); color:#fff; }
-    .btn-soft { background:#ececef; color:var(--txt); }
-    .btn-ok { background:var(--ok); color:#0b1f12; }
-    .prod { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #f0f0f3; }
-    .prod:last-child { border-bottom:none; }
-    .qty { display:flex; align-items:center; gap:8px; }
-    .qty button { width:28px; height:28px; border:none; border-radius:8px; background:#ececef; font-weight:700; cursor:pointer; }
-    .nav { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid #e5e5ea; z-index:10; }
-    .nav-inner { max-width:480px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr); }
-    .nav button { background:none; border:none; padding:10px 4px; font-size:.74rem; color:#666; font-weight:600; cursor:pointer; }
-    .nav button.active { color:var(--brand); }
-    .counter { text-align:right; font-size:.76rem; color:#777; margin-top:3px; }
-  </style>
-</head>
-<body>
-  <div class="app">
-    <!-- TAB INICIO -->
-    <section id="tabInicio">
-      <div class="hdr">
-        <div class="hdr-top">
-          <span id="hdrAddr">San Antonio • Elegí dirección</span>
-          <button style="background:none;border:none;color:#fff;font-weight:700;cursor:pointer;" onclick="openTab('tabDir')">Editar</button>
-        </div>
-        <input id="q" class="search" type="search" placeholder="Locales, platos y productos" />
-      </div>
-
-      <div class="section">
-        <div class="grid-2">
-          <div class="tile big" onclick="filterCat('Restaurantes')">🍔 Restaurantes</div>
-          <div class="tile big" onclick="filterCat('Market')">🛒 MotoExpress Market</div>
-        </div>
-        <div class="grid-4">
-          <div class="tile" onclick="filterCat('Súper')">Súper</div>
-          <div class="tile" onclick="filterCat('Helados')">Helados</div>
-          <div class="tile" onclick="filterCat('Envíos')">Envíos</div>
-          <div class="tile" onclick="filterCat('Café')">Café & Postres</div>
-        </div>
-
-        <div class="promo">
-          <div style="font-size:1.15rem;font-weight:800;">Envíos rápidos en San Antonio</div>
-          <div style="font-size:.86rem;opacity:.92;margin-top:4px;">Despacho directo por WhatsApp sin demoras.</div>
-        </div>
-
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <strong id="catTitle">Catálogo disponible</strong>
-            <span id="totalBadge" style="font-weight:800;color:var(--brand);">Gs. 0</span>
-          </div>
-          <div id="prodList"></div>
-          <button class="btn btn-ok" id="btnWA">Enviar pedido por WhatsApp</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB DIRECCIÓN -->
-    <section id="tabDir" class="hidden">
-      <div class="hdr"><div class="hdr-top"><span>Dirección de entrega</span><button style="background:none;border:none;color:#fff;cursor:pointer;" onclick="openTab('tabInicio')">Listo</button></div></div>
-      <div class="section">
-        <div class="card">
-          <label>Dirección / calle<input id="direccion" placeholder="Ej. Achucarro / San Antonio" /></label>
-          <label>Piso / Departamento<input id="piso" placeholder="Opcional" /></label>
-          <label>Esquina<input id="esquina" placeholder="Ej. Calle Efren Echeverria" /></label>
-          <label>Link de mapa (Google Maps)<input id="mapaLink" placeholder="https://maps.google.com/?q=..." /></label>
-          <button class="btn btn-soft" id="btnGPS">Usar ubicación actual (GPS)</button>
-          <div id="geoMsg" style="font-size:.8rem;color:#666;margin-top:4px;"></div>
-
-          <label>Referencias / Indicaciones para la entrega *
-            <textarea id="referencia" maxlength="100" rows="2" placeholder="Ej: casa blanca con rejas al lado de la tienda."></textarea>
-          </label>
-          <div class="counter"><span id="refCount">0</span>/100</div>
-
-          <label>Número de celular (+595) *<input id="celular" type="tel" placeholder="Ej. 0984083955" /></label>
-
-          <label>¿Qué nombre le damos a esta dirección?</label>
-          <div class="chips" id="etiquetas">
-            <button type="button" class="chip" data-tag="Casa">Casa</button>
-            <button type="button" class="chip" data-tag="Trabajo">Trabajo</button>
-            <button type="button" class="chip" data-tag="Otro">Otro</button>
-          </div>
-          <button class="btn btn-brand" id="btnGuardarDir">Guardar dirección</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB PERFIL / PEDIDOS -->
-    <section id="tabPerfil" class="hidden">
-      <div class="hdr"><div class="hdr-top"><span>Mi perfil y despacho</span></div></div>
-      <div class="section">
-        <div class="card">
-          <label>Nombre completo<input id="clienteNombre" placeholder="Ej. Nestor Ortigoza" /></label>
-          <label>Método de pago
-            <select id="pago">
-              <option value="Efectivo">Efectivo</option>
-              <option value="Transferencia">Transferencia</option>
-              <option value="QR / Billetera">QR / Billetera</option>
-            </select>
-          </label>
-          <label>Zona de envío
-            <select id="zona">
-              <option value="San Antonio" data-envio="10000">San Antonio (Gs. 10.000)</option>
-              <option value="Central" data-envio="18000">Central (Gs. 18.000)</option>
-            </select>
-          </label>
-          <button class="btn btn-soft" onclick="openTab('tabInicio')">Volver al inicio</button>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <nav class="nav">
-    <div class="nav-inner">
-      <button class="active" data-tab="tabInicio" onclick="openTab('tabInicio')">Inicio</button>
-      <button data-tab="tabInicio" onclick="filterCat('Súper');openTab('tabInicio')">Súper</button>
-      <button data-tab="tabInicio" onclick="openTab('tabInicio')">Promos</button>
-      <button data-tab="tabDir" onclick="openTab('tabDir')">Dirección</button>
-      <button data-tab="tabPerfil" onclick="openTab('tabPerfil')">Mi perfil</button>
-    </div>
-  </nav>
-
-  <script>
-    const WA_PHONE = "595984083955";
-    const STORAGE_KEY = "motoexpress_v3";
-    const CATALOGO = [
-      { id:"b1", cat:"Restaurantes", name:"Hamburguesa Doble", price:35000 },
-      { id:"p1", cat:"Restaurantes", name:"Pizza Muzzarella",  price:55000 },
-      { id:"m1", cat:"Market",       name:"Combo Despensa",    price:45000 },
-      { id:"s1", cat:"Súper",        name:"Gaseosa 1.5L",      price:12000 },
-      { id:"h1", cat:"Helados",      name:"Pote Helado 1L",    price:28000 },
-      { id:"e1", cat:"Envíos",       name:"Mandado Express",   price:10000 },
-      { id:"c1", cat:"Café",         name:"Café + Medialunas", price:22000 }
-    ];
-    let catFiltro = "Todos";
-    let state = { direccion:"", piso:"", esquina:"", mapaLink:"", referencia:"", celular:"", etiqueta:"Casa", clienteNombre:"", pago:"Efectivo", zona:"San Antonio", cart:{} };
-
-    const gs = n => "Gs. " + Number(n || 0).toLocaleString("es-PY");
-    const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-
-    function openTab(id) {
-      ["tabInicio","tabDir","tabPerfil"].forEach(t => document.getElementById(t).classList.toggle("hidden", t !== id));
-      document.querySelectorAll(".nav button").forEach((b, i) => b.classList.toggle("active", (id==="tabInicio" && i<3) || (id==="tabDir" && i===3) || (id==="tabPerfil" && i===4)));
+    :root {
+      --bg: #0e1116;
+      --panel: #161b22;
+      --panel-2: #1f2630;
+      --text: #e6edf3;
+      --muted: #9da7b3;
+      --accent: #ff6b00;
+      --accent-2: #22c55e;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --border: #30363d;
+      --radius: 14px;
     }
-
-    function filterCat(cat) {
-      catFiltro = cat;
-      document.getElementById("catTitle").textContent = cat === "Todos" ? "Catálogo disponible" : cat;
-      renderProd();
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
     }
-
-    function renderProd() {
-      const q = document.getElementById("q").value.trim().toLowerCase();
-      const items = CATALOGO.filter(p => (catFiltro === "Todos" || p.cat === catFiltro) && (!q || p.name.toLowerCase().includes(q)));
-      document.getElementById("prodList").innerHTML = items.map(p => `
-        <div class="prod">
-          <div><strong>${p.name}</strong><div style="font-size:.82rem;color:#666;">${p.cat} • ${gs(p.price)}</div></div>
-          <div class="qty">
-            <button onclick="chg('${p.id}',-1)">-</button>
-            <span>${state.cart[p.id] || 0}</span>
-            <button onclick="chg('${p.id}',1)">+</button>
-          </div>
-        </div>`).join("");
-      const sub = CATALOGO.reduce((a,p) => a + (state.cart[p.id]||0)*p.price, 0);
-      const env = sub > 0 ? Number(document.getElementById("zona").selectedOptions[0]?.dataset.envio || 10000) : 0;
-      document.getElementById("totalBadge").textContent = gs(sub + env);
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(14, 17, 22, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-
-    window.chg = (id, d) => { const n = (state.cart[id]||0)+d; if (n<=0) delete state.cart[id]; else state.cart[id]=n; save(); renderProd(); };
-
-    function syncUI() {
-      ["direccion","piso","esquina","mapaLink","referencia","celular","clienteNombre","pago","zona"].forEach(k => {
-        const el = document.getElementById(k);
-        if (el && state[k]) el.value = state[k];
-      });
-      document.getElementById("refCount").textContent = (state.referencia || "").length;
-      document.querySelectorAll("#etiquetas .chip").forEach(c => c.classList.toggle("active", c.dataset.tag === state.etiqueta));
-      document.getElementById("hdrAddr").textContent = `${state.etiqueta || "Entrega"}: ${state.direccion || state.zona}`;
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 14px;
     }
-
-    document.querySelectorAll("#etiquetas .chip").forEach(c => c.onclick = () => { state.etiqueta = c.dataset.tag; save(); syncUI(); });
-    document.getElementById("referencia").addEventListener("input", e => { document.getElementById("refCount").textContent = e.target.value.length; });
-
-    document.getElementById("btnGPS").onclick = () => {
-      const msg = document.getElementById("geoMsg");
-      if (!navigator.geolocation) return (msg.textContent = "GPS no disponible.");
-      msg.textContent = "Obteniendo ubicación...";
-      navigator.geolocation.getCurrentPosition(p => {
-        state.mapaLink = `https://maps.google.com/?q=${p.coords.latitude.toFixed(6)},${p.coords.longitude.toFixed(6)}`;
-        document.getElementById("mapaLink").value = state.mapaLink;
-        msg.textContent = "Pin GPS listo.";
-        save();
-      }, () => (msg.textContent = "Activá la ubicación del teléfono o pegá el link."));
-    };
-
-    document.getElementById("btnGuardarDir").onclick = () => {
-      ["direccion","piso","esquina","mapaLink","referencia","celular"].forEach(k => state[k] = document.getElementById(k).value.trim());
-      save(); syncUI(); openTab("tabInicio");
-    };
-
-    ["clienteNombre","pago","zona"].forEach(k => document.getElementById(k).addEventListener("change", e => { state[k] = e.target.value; save(); renderProd(); }));
-    document.getElementById("q").addEventListener("input", renderProd);
-
-    document.getElementById("btnWA").onclick = () => {
-      const lines = CATALOGO.filter(p => state.cart[p.id]).map(p => `- ${state.cart[p.id]}x ${p.name} (${gs(p.price*state.cart[p.id])})`);
-      if (!lines.length) return alert("Agregá al menos un producto.");
-      const msg = [
-        "Pedido MotoExpress",
-        `Cliente: ${state.clienteNombre || "-"}`,
-        `Celular: ${state.celular || "-"}`,
-        `Etiqueta: ${state.etiqueta} — Zona: ${state.zona}`,
-        `Dirección: ${state.direccion || "-"}`,
-        `Piso/Depto: ${state.piso || "-"}`,
-        `Esquina: ${state.esquina || "-"}`,
-        `Referencia: ${state.referencia || "-"}`,
-        `Mapa: ${state.mapaLink || "-"}`,
-        `Pago: ${state.pago}`,
-        "Items:",
-        ...lines
-      ].join("\n");
-      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
-    };
-
-    try { Object.assign(state, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}")); } catch {}
-    syncUI();
-    renderProd();
-  </script>
-</body>
-</html>
+    .brand h1 { margin: 0; font-size: 18px; }
+    .brand small { color: var(--muted); display: block; font-size: 12px; }
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    main { max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; }
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .pill-ok { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+    .pill-warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .card h2, .card h3 { margin: 0 0 12px; font-size: 17px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 15px;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .totals {
+      margin-top: 14px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .totals div { display: flex; justify-content: space-between; margin: 4px 0; font-size: 14px; }
+    .totals .grand { font-size: 17px; font-weight: 800; color: #ff944d; border-top: 1px solid var(--border); padding-top: 8px; margin-top: 8px; }
+    .btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .btn-sm { width: auto; margin-top: 0; padding: 7px 11px; font-size: 13px; }
+    .code-box {
+      margin-top: 14px;
+      border: 1px dashed var(--accent);
+      background: rgba(255, 107, 0, 0.1);
