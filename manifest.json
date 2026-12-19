@@ -1,0 +1,8 @@
+{
+  "name": "MotoExpress",
+  "short_name": "MotoExpress",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f7f9",
+  "theme_color": "#ff2e63"
+}
