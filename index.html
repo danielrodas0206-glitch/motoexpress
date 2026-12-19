@@ -6,133 +6,257 @@
   <title>MotoExpress — San Antonio / Central</title>
   <style>
     :root {
-      --bg: #0e1116;
-      --panel: #161b22;
-      --panel-2: #1f2630;
-      --text: #e6edf3;
-      --muted: #9da7b3;
-      --accent: #ff6b00;
-      --accent-2: #22c55e;
-      --danger: #ef4444;
-      --warn: #f59e0b;
-      --border: #30363d;
-      --radius: 14px;
+      --bg: #0e1116; --panel: #161b22; --panel-2: #1f2630;
+      --text: #e6edf3; --muted: #9da7b3; --accent: #ff6b00;
+      --accent-2: #22c55e; --danger: #ef4444; --warn: #f59e0b;
+      --border: #30363d; --radius: 14px;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.45;
     }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(14, 17, 22, 0.94);
-      backdrop-filter: blur(8px);
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(14,17,22,.95); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
       flex-wrap: wrap;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-badge {
-      background: var(--accent);
-      color: #fff;
-      font-weight: 800;
-      padding: 6px 10px;
-      border-radius: 10px;
-      font-size: 14px;
     }
     .brand h1 { margin: 0; font-size: 18px; }
     .brand small { color: var(--muted); display: block; font-size: 12px; }
     .tabs { display: flex; gap: 8px; }
     .tab-btn {
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 600;
+      border: 1px solid var(--border); background: var(--panel); color: var(--text);
+      padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600;
     }
-    .tab-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    main { max-width: 980px; margin: 0 auto; padding: 18px 16px 48px; }
-    .status-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px 14px;
-      margin-bottom: 16px;
-      font-size: 13px;
-    }
-    .pill {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 12px;
-    }
-    .pill-ok { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
-    .pill-warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    main { max-width: 920px; margin: 0 auto; padding: 16px; }
     .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
     }
-    .card h2, .card h3 { margin: 0 0 12px; font-size: 17px; }
-    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      font-size: 15px;
+    label { display: block; margin-top: 10px; font-size: 13px; color: var(--muted); }
+    input, select, button {
+      width: 100%; margin-top: 6px; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-size: 15px;
     }
-    textarea { min-height: 76px; resize: vertical; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .totals {
-      margin-top: 14px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+    button.primary { background: var(--accent); border: none; font-weight: 700; cursor: pointer; }
+    button.success { background: var(--accent-2); border: none; color: #08130c; font-weight: 700; cursor: pointer; }
+    button.ghost { background: transparent; cursor: pointer; }
+    .order {
+      border: 1px solid var(--border); background: var(--panel-2);
+      border-radius: 12px; padding: 12px; margin-top: 10px;
     }
-    .totals div { display: flex; justify-content: space-between; margin: 4px 0; font-size: 14px; }
-    .totals .grand { font-size: 17px; font-weight: 800; color: #ff944d; border-top: 1px solid var(--border); padding-top: 8px; margin-top: 8px; }
-    .btn {
-      width: 100%;
-      margin-top: 12px;
-      padding: 12px 14px;
-      border: none;
-      border-radius: 11px;
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
+    .row-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; background: var(--panel); border: 1px solid var(--border);
     }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-wa { background: #16a34a; color: #fff; }
-    .btn-secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
-    .btn-sm { width: auto; margin-top: 0; padding: 7px 11px; font-size: 13px; }
-    .code-box {
-      margin-top: 14px;
-      border: 1px dashed var(--accent);
-      background: rgba(255, 107, 0, 0.1);
+    .badge.ok { color: var(--accent-2); border-color: var(--accent-2); }
+    .badge.warn { color: var(--warn); border-color: var(--warn); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>MotoExpress</h1>
+      <small>San Antonio / Central — Despacho y PIN</small>
+    </div>
+    <div class="tabs">
+      <button id="tabClient" class="tab-btn active" type="button">Pedir</button>
+      <button id="tabRider" class="tab-btn" type="button">Repartidor</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="clientView" class="card">
+      <h2>Nuevo pedido</h2>
+      <form id="orderForm">
+        <label>Cliente
+          <input id="clientName" required placeholder="Tu nombre" />
+        </label>
+        <label>Origen
+          <input id="pickup" required placeholder="Punto de retiro" />
+        </label>
+        <label>Destino
+          <input id="dropoff" required placeholder="Barrio / referencia en San Antonio" />
+        </label>
+        <label>Zona / Tarifa
+          <select id="zone">
+            <option value="12000">Zona Centro — Gs. 12.000</option>
+            <option value="17000">Zona Intermedia — Gs. 17.000</option>
+            <option value="22000">Zona Alejada — Gs. 22.000</option>
+          </select>
+        </label>
+        <button class="primary" type="submit">Crear pedido y generar PIN</button>
+      </form>
+      <div id="clientOrders"></div>
+    </section>
+
+    <section id="riderView" class="card hidden">
+      <h2>Panel de repartidor</h2>
+      <div id="riderLock">
+        <label>PIN de repartidor
+          <input id="riderPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Ingresá PIN" />
+        </label>
+        <button id="unlockRiderBtn" class="primary" type="button">Desbloquear</button>
+      </div>
+      <div id="riderPanel" class="hidden">
+        <div id="riderOrders"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const DISPATCH_WHATSAPP = "595900000000";
+    const RIDER_PIN = "2026";
+    const STORAGE_KEY = "motoexpress_orders_v1";
+
+    const loadOrders = () => {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    };
+    const saveOrders = (list) => localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+
+    const tabClient = document.getElementById("tabClient");
+    const tabRider = document.getElementById("tabRider");
+    const clientView = document.getElementById("clientView");
+    const riderView = document.getElementById("riderView");
+
+    tabClient.onclick = () => {
+      tabClient.classList.add("active");
+      tabRider.classList.remove("active");
+      clientView.classList.remove("hidden");
+      riderView.classList.add("hidden");
+      render();
+    };
+
+    tabRider.onclick = () => {
+      tabRider.classList.add("active");
+      tabClient.classList.remove("active");
+      riderView.classList.remove("hidden");
+      clientView.classList.add("hidden");
+      render();
+    };
+
+    document.getElementById("orderForm").onsubmit = (e) => {
+      e.preventDefault();
+      const pin = String(Math.floor(1000 + Math.random() * 9000));
+      const orders = loadOrders();
+      const order = {
+        id: "MX-" + Date.now().toString().slice(-5),
+        clientName: document.getElementById("clientName").value.trim(),
+        pickup: document.getElementById("pickup").value.trim(),
+        dropoff: document.getElementById("dropoff").value.trim(),
+        zone: Number(document.getElementById("zone").value),
+        pin,
+        failedAttempts: 0,
+        status: "PENDIENTE",
+        deliveredWithCode: false,
+        codeVerifiedAt: null
+      };
+      orders.unshift(order);
+      saveOrders(orders);
+      e.target.reset();
+      render();
+
+      const msg = encodeURIComponent(
+        `Nuevo pedido ${order.id} (${order.clientName}) de ${order.pickup} a ${order.dropoff} - Gs. ${order.zone.toLocaleString("es-PY")} - PIN: ${order.pin}`
+      );
+      window.open(`https://wa.me/${DISPATCH_WHATSAPP}?text=${msg}`, "_blank", "noopener,noreferrer");
+    };
+
+    let riderUnlocked = false;
+    document.getElementById("unlockRiderBtn").onclick = () => {
+      const val = document.getElementById("riderPinInput").value.trim();
+      if (val === RIDER_PIN) {
+        riderUnlocked = true;
+        document.getElementById("riderLock").classList.add("hidden");
+        document.getElementById("riderPanel").classList.remove("hidden");
+        render();
+      } else {
+        alert("PIN de repartidor incorrecto.");
+      }
+    };
+
+    window.confirmDelivery = (id) => {
+      const input = document.getElementById("pin-" + id);
+      const orders = loadOrders();
+      const order = orders.find((x) => x.id === id);
+      if (!order || !input) return;
+
+      if (input.value.trim() === order.pin) {
+        order.status = "ENTREGADO";
+        order.deliveredWithCode = true;
+        order.codeVerifiedAt = new Date().toISOString();
+        saveOrders(orders);
+        render();
+      } else {
+        order.failedAttempts += 1;
+        saveOrders(orders);
+        alert(`PIN incorrecto. Intentos fallidos: ${order.failedAttempts}`);
+        render();
+      }
+    };
+
+    window.emergencyOverride = (id) => {
+      const reason = prompt("Motivo de anulación manual de emergencia:");
+      if (!reason) return;
+      const orders = loadOrders();
+      const order = orders.find((x) => x.id === id);
+      if (!order) return;
+      order.status = "ENTREGADO_OVERRIDE";
+      order.deliveredWithCode = false;
+      order.overrideReason = reason.trim();
+      order.codeVerifiedAt = new Date().toISOString();
+      saveOrders(orders);
+      render();
+    };
+
+    function render() {
+      const orders = loadOrders();
+
+      document.getElementById("clientOrders").innerHTML = orders.length
+        ? orders.map((o) => {
+            const badgeClass = o.status === "ENTREGADO" ? "ok" : (o.status === "ENTREGADO_OVERRIDE" ? "warn" : "");
+            return `
+              <div class="order">
+                <strong>${o.id}</strong> <span class="badge ${badgeClass}">${o.status}</span> — Gs. ${o.zone.toLocaleString("es-PY")}<br/>
+                ${o.pickup} → ${o.dropoff}<br/>
+                <strong>PIN de entrega (4 dígitos): ${o.pin}</strong>
+              </div>
+            `;
+          }).join("")
+        : `<p style="color:var(--muted);margin-top:12px;">Todavía no hay pedidos cargados.</p>`;
+
+      if (riderUnlocked) {
+        document.getElementById("riderOrders").innerHTML = orders.length
+          ? orders.map((o) => {
+              const done = o.status.startsWith("ENTREGADO");
+              return `
+                <div class="order">
+                  <strong>${o.id}</strong> (${o.clientName}) — <span class="badge">${o.status}</span> — Fallos: ${o.failedAttempts}<br/>
+                  ${o.pickup} → ${o.dropoff}
+                  ${done ? "" : `
+                    <input id="pin-${o.id}" inputmode="numeric" maxlength="4" placeholder="Ingresá PIN de 4 dígitos" />
+                    <div class="row-actions">
+                      <button class="success" type="button" onclick="confirmDelivery('${o.id}')">Confirmar entrega</button>
+                      <button class="ghost" type="button" onclick="emergencyOverride('${o.id}')">Anulación emergencia</button>
+                    </div>
+                  `}
+                </div>
+              `;
+            }).join("")
+          : `<p style="color:var(--muted);">No hay pedidos para repartir.</p>`;
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
